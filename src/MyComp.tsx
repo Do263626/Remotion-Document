@@ -57,6 +57,7 @@ const AnimatedCircle: React.FC<{color: string; delay: number}> = ({
 	});
 
 	const rotation = interpolate(frame, [0, 150], [0, 360], {
+		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 	});
 
@@ -107,6 +108,7 @@ export const MyComp: React.FC = () => {
 	const frame = useCurrentFrame();
 
 	const backgroundGradient = interpolate(frame, [0, 150], [0, 360], {
+		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 	});
 
